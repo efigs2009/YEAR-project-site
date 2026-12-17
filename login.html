@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="index.html"
+        ><img src="logo.svg" alt="" /> FLATICON</a
+      >
+    </header>
+
+    <div class="form">
+      <h2 id="title">Вход</h2>
+      <input type="text" id="name" placeholder="Логин" />
+      <input type="password" id="pass" placeholder="Пароль" />
+      <input
+        type="password"
+        id="pass2"
+        placeholder="Повторите пароль"
+        class="hidden"
+      />
+      <button class="btn" id="send" onclick="send()">Войти</button>
+      <p id="message"></p>
+      <button class="link" id="switch" onclick="changeMode()">
+        Нет аккаунта? Зарегистрироваться
+      </button>
+      <a href="index.html">На главную</a>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

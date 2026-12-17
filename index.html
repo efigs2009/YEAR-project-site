@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLATICON</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="index.html"
+        ><img src="logo.svg" alt="" /> FLATICON</a
+      >
+      <nav class="menu">
+        <a href="#icons">Иконки</a>
+        <a href="#stickers">Стикеры</a>
+        <a href="#tools">Инструменты</a>
+      </nav>
+      <div>
+        <button class="btn" onclick="location.href = 'login.html'">
+          Войти
+        </button>
+      </div>
+    </header>
+
+    <section class="main">
+      <h1>Иконки и стикеры для ваших проектов</h1>
+      <p>Подберите картинку для сайта, презентации или курсовой.</p>
+      <div class="search">
+        <select id="type" onchange="search()">
+          <option value="all">Всё</option>
+          <option value="icon">Иконки</option>
+          <option value="sticker">Стикеры</option>
+        </select>
+        <input
+          type="text"
+          id="query"
+          placeholder="Например: еда"
+          oninput="search()"
+        />
+        <button
+          class="btn"
+          onclick="
+            search();
+            goToResults();
+          "
+        >
+          Найти
+        </button>
+      </div>
+      <div class="circles">
+        <button onclick="showType('all')"><span>🗂️</span>Всё</button>
+        <button onclick="showType('icon')"><span>⭐</span>Иконки</button>
+        <button onclick="showType('sticker')"><span>🐱</span>Стикеры</button>
+      </div>
+    </section>
+
+    <p class="block" id="empty">Ничего не найдено</p>
+
+    <section class="block" id="icons">
+      <h2>Популярные иконки</h2>
+      <div class="row">
+        <div class="card item" data-type="icon" data-tags="хэллоуин тыква">
+          <p class="pics">🎃 👻 🦇</p>
+          <h3>Осень</h3>
+          <button class="btn" onclick="addToCollection('Осень')">
+            В коллекцию
+          </button>
+        </div>
+        <div class="card item" data-type="icon" data-tags="праздник елка зима">
+          <p class="pics">🎄 🎁 ⛄</p>
+          <h3>Новый год</h3>
+          <button class="btn" onclick="addToCollection('Новый год')">
+            В коллекцию
+          </button>
+        </div>
+        <div class="card item" data-type="icon" data-tags="школа колледж книги">
+          <p class="pics">📚 ✏️ 🎓</p>
+          <h3>Учёба</h3>
+          <button class="btn" onclick="addToCollection('Учёба')">
+            В коллекцию
+          </button>
+        </div>
+        <div class="card item" data-type="icon" data-tags="пицца бургер">
+          <p class="pics">🍕 🍔 🍩</p>
+          <h3>Еда</h3>
+          <button class="btn" onclick="addToCollection('Еда')">
+            В коллекцию
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="stickers">
+      <h2>Популярные стикеры</h2>
+      <div class="row">
+        <div class="card item" data-type="sticker" data-tags="кот собака">
+          <p class="pics">🐱 🐶 🐰</p>
+          <h3>Животные</h3>
+          <button class="btn" onclick="addToCollection('Животные')">
+            В коллекцию
+          </button>
+        </div>
+        <div class="card item" data-type="sticker" data-tags="машина самолет">
+          <p class="pics">🚗 ✈️ 🚲</p>
+          <h3>Транспорт</h3>
+          <button class="btn" onclick="addToCollection('Транспорт')">
+            В коллекцию
+          </button>
+        </div>
+        <div class="card item" data-type="sticker" data-tags="цветы дерево">
+          <p class="pics">🌵 🌻 🌳</p>
+          <h3>Растения</h3>
+          <button class="btn" onclick="addToCollection('Растения')">
+            В коллекцию
+          </button>
+        </div>
+        <div class="card item" data-type="sticker" data-tags="мяч футбол">
+          <p class="pics">⚽ 🏀 🎾</p>
+          <h3>Спорт</h3>
+          <button class="btn" onclick="addToCollection('Спорт')">
+            В коллекцию
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div>
+        <h2>Иконки для любого проекта</h2>
+        <p>Для сайтов и мобильных приложений.</p>
+        <button class="btn" onclick="toggle('more')">Подробнее</button>
+        <p id="more" class="hidden">
+          Выберите набор и добавьте его в свою коллекцию.
+        </p>
+      </div>
+      <p class="big">⭐ 🔔 📷 💡</p>
+    </section>
+
+    <section class="block" id="tools">
+      <h2>Полезные инструменты</h2>
+      <div class="row">
+        <div class="card">
+          <h3>Коллекция</h3>
+          <p id="collection">Пока пусто</p>
+          <button class="btn" onclick="clearCollection()">Очистить</button>
+        </div>
+        <div class="card">
+          <h3>Редактор</h3>
+          <p id="star">★</p>
+          <input
+            type="color"
+            value="#0d1b3e"
+            oninput="changeColor(this.value)"
+          />
+          <input
+            type="range"
+            min="20"
+            max="90"
+            value="40"
+            oninput="changeSize(this.value)"
+          />
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>FLATICON, 2026</p>
+      <button class="btn" onclick="window.scrollTo(0, 0)">Наверх</button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
